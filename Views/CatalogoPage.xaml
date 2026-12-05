@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DulcePimentonApp.Views.CatalogoPage"
+             Title="Catálogo"
+             BackgroundColor="{StaticResource CremaArtesanal}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="14">
+
+            <Image Source="logo_dulce_pimenton.png"
+                   HeightRequest="110"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center" />
+
+            <Image Source="etiqueta_dulce_pimenton.jpg"
+                   HeightRequest="170"
+                   Aspect="AspectFit" />
+
+            <Border BackgroundColor="{StaticResource Blanco}"
+                    Stroke="{StaticResource MarronCalido}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Dulce Pimentón (DP-001)"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource MarronCalido}" />
+
+                    <Label Text="«La mermelada que engaña pero endulza tu corazón»"
+                           FontSize="14"
+                           FontAttributes="Italic"
+                           TextColor="{StaticResource VerdeHoja}" />
+
+                    <Label Text="L 60.00"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource RojoPimenton}" />
+
+                    <Label Text="Envase doble división con mermelada artesanal de pimentón rojo, queso crema y 1 paquete individual sellado de galleta salada."
+                           FontSize="14"
+                           TextColor="{StaticResource MarronCalido}" />
+
+                    <Label Text="Ingredientes: Pimentón rojo fresco, azúcar, vinagre blanco, agua purificada y chile en hojuelas. Sin conservantes artificiales."
+                           FontSize="13"
+                           TextColor="#6E4C3B" />
+
+                    <Label Text="Conservación y alérgenos: Refrigerar a 4 °C (vida útil 15 días). Contiene lácteos y trigo."
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VerdeHoja}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Hacer pedido ahora"
+                    BackgroundColor="{StaticResource RojoPimenton}"
+                    TextColor="{StaticResource Blanco}"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="48"
+                    Clicked="OnIrAPedidoClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

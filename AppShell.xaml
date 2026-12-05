@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:DulcePimentonApp.Views"
+       x:Class="DulcePimentonApp.AppShell"
+       Shell.TabBarBackgroundColor="{StaticResource Blanco}"
+       Shell.TabBarTitleColor="{StaticResource RojoPimenton}"
+       Shell.TabBarUnselectedColor="{StaticResource MarronCalido}">
+
+    <TabBar>
+        <ShellContent Title="Catálogo"
+                      Route="CatalogoPage"
+                      ContentTemplate="{DataTemplate views:CatalogoPage}" />
+
+        <ShellContent Title="Asistente IA"
+                      Route="AsistenteIAPage"
+                      ContentTemplate="{DataTemplate views:AsistenteIAPage}" />
+
+        <ShellContent Title="Pedir"
+                      Route="PedidoPage"
+                      ContentTemplate="{DataTemplate views:PedidoPage}" />
+
+        <ShellContent Title="Historial"
+                      Route="HistorialPedidosPage"
+                      ContentTemplate="{DataTemplate views:HistorialPedidosPage}" />
+    </TabBar>
+
+</Shell>

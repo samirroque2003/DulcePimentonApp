@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DulcePimentonApp.Views.AsistenteIAPage"
+             Title="Asistente IA"
+             BackgroundColor="{StaticResource CremaArtesanal}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="12">
+
+            <Label Text="Asistente Dulce Pimentón"
+                   FontSize="21"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource MarronCalido}" />
+
+            <Label Text="Consulta sobre sabor, picor, conservación, alérgenos o precio."
+                   FontSize="13"
+                   TextColor="#6E4C3B" />
+
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="¿Pica?"
+                        BackgroundColor="{StaticResource VerdeHoja}"
+                        TextColor="{StaticResource Blanco}"
+                        Clicked="OnPreguntaRapidaClicked" />
+                <Button Text="Conservación"
+                        BackgroundColor="{StaticResource VerdeHoja}"
+                        TextColor="{StaticResource Blanco}"
+                        Clicked="OnPreguntaRapidaClicked" />
+                <Button Text="Alérgenos"
+                        BackgroundColor="{StaticResource VerdeHoja}"
+                        TextColor="{StaticResource Blanco}"
+                        Clicked="OnPreguntaRapidaClicked" />
+            </HorizontalStackLayout>
+
+            <Entry x:Name="TxtConsulta"
+                   Placeholder="Escribe tu pregunta aquí..."
+                   BackgroundColor="{StaticResource Blanco}"
+                   TextColor="{StaticResource MarronCalido}" />
+
+            <Button Text="Consultar asistente"
+                    BackgroundColor="{StaticResource RojoPimenton}"
+                    TextColor="{StaticResource Blanco}"
+                    FontAttributes="Bold"
+                    Clicked="OnConsultarClicked" />
+
+            <Border BackgroundColor="{StaticResource Blanco}"
+                    Stroke="{StaticResource VerdeHoja}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="14">
+                <Label x:Name="LblRespuesta"
+                       Text="Hola, soy el asistente de Dulce Pimentón. Selecciona un botón rápido o escribe tu duda."
+                       FontSize="14"
+                       TextColor="{StaticResource MarronCalido}" />
+            </Border>
+
+            <Button Text="Hablar con un encargado del stand"
+                    BackgroundColor="{StaticResource MarronCalido}"
+                    TextColor="{StaticResource Blanco}"
+                    Clicked="OnDerivacionHumanaClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
