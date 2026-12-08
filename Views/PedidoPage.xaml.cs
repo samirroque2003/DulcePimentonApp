@@ -5,7 +5,9 @@ namespace DulcePimentonApp.Views;
 
 public partial class PedidoPage : ContentPage
 {
-    private const decimal PrecioUnitario = 60.00m; // Ajustar al precio oficial de M I
+    private const decimal PrecioUnitario = 30.00m;
+    private const decimal CostoEnvioJuticalpa = 60.00m;
+    private const decimal CostoEnvioSanFranciscoPaz = 100.00m;
     private const string WhatsAppNegocio = "50499945956";
 
     public PedidoPage()
@@ -15,25 +17,41 @@ public partial class PedidoPage : ContentPage
         PickerHorario.SelectedIndex = 0;
         PickerFecha.MinimumDate = DateTime.Today;
         PickerFecha.Date = DateTime.Today;
+        ActualizarTotal();
     }
 
     private void OnModalidadCambiada(object? sender, EventArgs e)
     {
-        PanelDireccion.IsVisible = PickerEntrega.SelectedIndex == 1;
+        PanelDireccion.IsVisible = PickerEntrega.SelectedIndex > 0;
+        ActualizarTotal();
     }
 
     private void OnCantidadCambiada(object? sender, ValueChangedEventArgs e)
     {
         int cantidad = (int)e.NewValue;
         LblCantidad.Text = cantidad == 1 ? "1 unidad" : $"{cantidad} unidades";
-        LblTotal.Text = $"Total a pagar al recibir: L {cantidad * PrecioUnitario:F2}";
+        ActualizarTotal();
     }
+
+    private void ActualizarTotal()
+    {
+        decimal subtotal = (decimal)StepperCantidad.Value * PrecioUnitario;
+        decimal envio = CostoEnvioSeleccionado;
+        LblTotal.Text = $"Productos: L {subtotal:F2} + envío: L {envio:F2} = L {subtotal + envio:F2}";
+    }
+
+    private decimal CostoEnvioSeleccionado => PickerEntrega.SelectedIndex switch
+    {
+        1 => CostoEnvioJuticalpa,
+        2 => CostoEnvioSanFranciscoPaz,
+        _ => 0m
+    };
 
     private async void OnConfirmarPedidoClicked(object? sender, EventArgs e)
     {
         string nombre = TxtNombre.Text?.Trim() ?? string.Empty;
         string telefono = TxtTelefono.Text?.Trim() ?? string.Empty;
-        bool esDomicilio = PickerEntrega.SelectedIndex == 1;
+        bool esDomicilio = PickerEntrega.SelectedIndex > 0;
         string direccion = TxtDireccion.Text?.Trim() ?? string.Empty;
 
         if (string.IsNullOrWhiteSpace(nombre))
@@ -58,20 +76,21 @@ public partial class PedidoPage : ContentPage
         {
             NombreCliente = nombre,
             Telefono = telefono,
-            ModalidadEntrega = PickerEntrega.SelectedItem?.ToString() ?? "Retiro en stand",
+            ModalidadEntrega = PickerEntrega.SelectedItem?.ToString() ?? "Retiro en stand (Feria UTH Juticalpa)",
             Direccion = esDomicilio ? direccion : "Stand UTH",
             FechaEntrega = PickerFecha.Date ?? DateTime.Today,
             HorarioEntrega = PickerHorario.SelectedItem?.ToString() ?? "Mañana",
             Notas = TxtNotas.Text?.Trim() ?? string.Empty,
             Cantidad = (int)StepperCantidad.Value,
-            PrecioUnitario = PrecioUnitario
+            PrecioUnitario = PrecioUnitario,
+            CostoEnvio = CostoEnvioSeleccionado
         };
 
         PedidoLocalService.GuardarPedido(pedido);
 
         bool enviarWhatsApp = await DisplayAlert(
             "¡Encargo confirmado!",
-            $"Código: {pedido.CodigoOrden}\nEntrega: {pedido.FechaEntrega:dd/MM/yyyy} ({pedido.HorarioEntrega})\nTotal: L {pedido.Total:F2}\n\nTu encargo ya quedó guardado en 'Mis Pedidos'. ¿Deseas enviarlo también por WhatsApp?",
+            $"Código: {pedido.CodigoOrden}\nEntrega: {pedido.FechaEntrega:dd/MM/yyyy} ({pedido.HorarioEntrega})\nProductos: L {pedido.Cantidad * pedido.PrecioUnitario:F2}\nEnvío: L {pedido.CostoEnvio:F2}\nTotal: L {pedido.Total:F2}\n\nTu encargo ya quedó guardado en 'Mis Pedidos'. ¿Deseas enviarlo también por WhatsApp?",
             "Enviar por WhatsApp",
             "Solo guardar");
 
@@ -80,7 +99,9 @@ public partial class PedidoPage : ContentPage
             string mensaje = Uri.EscapeDataString(
                 $"Hola Dulce Pimentón, confirmo mi encargo {pedido.CodigoOrden}:\n" +
                 $"• Cliente: {pedido.NombreCliente}\n" +
-                $"• Cantidad: {pedido.Cantidad} u. (L {pedido.Total:F2})\n" +
+                $"• Cantidad: {pedido.Cantidad} u. (L {pedido.Cantidad * pedido.PrecioUnitario:F2})\n" +
+                $"• Envío: L {pedido.CostoEnvio:F2}\n" +
+                $"• Total: L {pedido.Total:F2}\n" +
                 $"• Modalidad: {pedido.ModalidadEntrega}\n" +
                 $"• Dirección: {pedido.Direccion}\n" +
                 $"• Fecha: {pedido.FechaEntrega:dd/MM/yyyy} - {pedido.HorarioEntrega}");

@@ -21,6 +21,21 @@ public static class PedidoLocalService
         Preferences.Set(StorageKey, JsonSerializer.Serialize(lista));
     }
 
+    public static bool CancelarPedido(string codigoOrden)
+    {
+        var lista = ObtenerPedidos();
+        var pedido = lista.FirstOrDefault(p => p.CodigoOrden == codigoOrden);
+
+        if (pedido is null || pedido.Cancelado)
+        {
+            return false;
+        }
+
+        pedido.Cancelado = true;
+        Preferences.Set(StorageKey, JsonSerializer.Serialize(lista));
+        return true;
+    }
+
     public static void LimpiarPedidos()
     {
         Preferences.Remove(StorageKey);

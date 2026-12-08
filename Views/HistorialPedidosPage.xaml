@@ -41,16 +41,27 @@
                                    FontSize="14"
                                    FontAttributes="Bold"
                                    TextColor="{StaticResource VerdeHoja}" />
+                            <Label Text="{Binding EstadoResumen}"
+                                   FontSize="13"
+                                   TextColor="{StaticResource MarronCalido}" />
+                            <Button Text="Cancelar pedido"
+                                    IsVisible="{Binding PuedeCancelarse}"
+                                    CommandParameter="{Binding CodigoOrden}"
+                                    HorizontalOptions="End"
+                                    BackgroundColor="{StaticResource RojoPimenton}"
+                                    TextColor="{StaticResource Blanco}"
+                                    Clicked="OnCancelarPedidoClicked" />
                         </VerticalStackLayout>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <Button Grid.Row="2"
-                Text="Limpiar historial"
-                BackgroundColor="{StaticResource MarronCalido}"
-                TextColor="{StaticResource Blanco}"
-                Clicked="OnLimpiarClicked" />
+        <VerticalStackLayout Grid.Row="2" Spacing="8">
+            <Button Text="Limpiar historial"
+                    BackgroundColor="{StaticResource MarronCalido}"
+                    TextColor="{StaticResource Blanco}"
+                    Clicked="OnLimpiarClicked" />
+        </VerticalStackLayout>
     </Grid>
 </ContentPage>

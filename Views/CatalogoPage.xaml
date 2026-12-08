@@ -33,7 +33,7 @@
                            FontAttributes="Italic"
                            TextColor="{StaticResource VerdeHoja}" />
 
-                    <Label Text="L 60.00"
+                    <Label Text="L 30.00"
                            FontSize="20"
                            FontAttributes="Bold"
                            TextColor="{StaticResource RojoPimenton}" />
@@ -60,6 +60,11 @@
                     CornerRadius="10"
                     HeightRequest="48"
                     Clicked="OnIrAPedidoClicked" />
+
+            <Button Text="Visitar página oficial del producto"
+                    BackgroundColor="{StaticResource VerdeHoja}"
+                    TextColor="{StaticResource Blanco}"
+                    Clicked="OnPaginaOficialClicked" />
 
         </VerticalStackLayout>
     </ScrollView>

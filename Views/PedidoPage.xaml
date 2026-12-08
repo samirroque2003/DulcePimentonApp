@@ -41,8 +41,9 @@
                     SelectedIndexChanged="OnModalidadCambiada">
                 <Picker.ItemsSource>
                     <x:Array Type="{x:Type x:String}">
-                        <x:String>Retiro en stand (Feria UTH)</x:String>
+                        <x:String>Retiro en stand (Feria UTH Juticalpa)</x:String>
                         <x:String>Envío a domicilio (Juticalpa)</x:String>
+                        <x:String>Envío a domicilio (San Francisco de la Paz)</x:String>
                     </x:Array>
                 </Picker.ItemsSource>
             </Picker>
@@ -107,7 +108,7 @@
                     TextColor="{StaticResource MarronCalido}" />
 
             <Label x:Name="LblTotal"
-                   Text="Total a pagar al recibir: L 60.00"
+                   Text="Productos: L 30.00 + envío: L 0.00 = L 30.00"
                    FontSize="18"
                    FontAttributes="Bold"
                    TextColor="{StaticResource VerdeHoja}" />

@@ -24,4 +24,23 @@ public partial class HistorialPedidosPage : ContentPage
             ListaPedidos.ItemsSource = PedidoLocalService.ObtenerPedidos();
         }
     }
+
+    private async void OnCancelarPedidoClicked(object? sender, EventArgs e)
+    {
+        if (sender is not Button button || button.CommandParameter is not string codigoOrden)
+        {
+            return;
+        }
+
+        bool confirmar = await DisplayAlert(
+            "Cancelar pedido",
+            $"¿Deseas cancelar el pedido {codigoOrden}? Se conservará en el historial.",
+            "Sí, cancelar",
+            "No");
+
+        if (confirmar && PedidoLocalService.CancelarPedido(codigoOrden))
+        {
+            ListaPedidos.ItemsSource = PedidoLocalService.ObtenerPedidos();
+        }
+    }
 }
