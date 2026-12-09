@@ -1,3 +1,4 @@
+using System.Globalization;
 using DulcePimentonApp.Models;
 using DulcePimentonApp.Services;
 
@@ -18,6 +19,73 @@ public partial class PedidoPage : ContentPage
         PickerFecha.MinimumDate = DateTime.Today;
         PickerFecha.Date = DateTime.Today;
         ActualizarTotal();
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        CargarPedidoDesdeWeb();
+    }
+
+    // Rellena los campos automaticamente cuando el cliente llega desde la pagina web
+    public void CargarPedidoDesdeWeb()
+    {
+        if (!Preferences.Get("web_pendiente", false))
+        {
+            return;
+        }
+
+        string nombre = Preferences.Get("web_nombre", string.Empty);
+        string telefono = Preferences.Get("web_telefono", string.Empty);
+        string entrega = Preferences.Get("web_entrega", string.Empty);
+        string direccion = Preferences.Get("web_direccion", string.Empty);
+        string fechaTxt = Preferences.Get("web_fecha", string.Empty);
+        string horario = Preferences.Get("web_horario", string.Empty);
+        string cantidadTxt = Preferences.Get("web_cantidad", "1");
+        string notas = Preferences.Get("web_notas", string.Empty);
+
+        if (!string.IsNullOrWhiteSpace(nombre)) TxtNombre.Text = nombre;
+        if (!string.IsNullOrWhiteSpace(telefono))
+        {
+            TxtTelefono.Text = telefono.Length > 8 ? telefono[..8] : telefono;
+        }
+
+        if (entrega.Contains("San Francisco", StringComparison.OrdinalIgnoreCase))
+        {
+            PickerEntrega.SelectedIndex = 2;
+        }
+        else if (entrega.Contains("Juticalpa", StringComparison.OrdinalIgnoreCase) &&
+                 entrega.Contains("domicilio", StringComparison.OrdinalIgnoreCase))
+        {
+            PickerEntrega.SelectedIndex = 1;
+        }
+        else
+        {
+            PickerEntrega.SelectedIndex = 0;
+        }
+
+        PanelDireccion.IsVisible = PickerEntrega.SelectedIndex > 0;
+        if (!string.IsNullOrWhiteSpace(direccion)) TxtDireccion.Text = direccion;
+
+        if (DateTime.TryParseExact(fechaTxt, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime fechaWeb) &&
+            fechaWeb >= DateTime.Today)
+        {
+            PickerFecha.Date = fechaWeb;
+        }
+
+        PickerHorario.SelectedIndex = horario.Contains("Tarde", StringComparison.OrdinalIgnoreCase) ? 1 : 0;
+
+        if (int.TryParse(cantidadTxt, out int cant))
+        {
+            cant = Math.Clamp(cant, 1, 20);
+            StepperCantidad.Value = cant;
+            LblCantidad.Text = cant == 1 ? "1 unidad" : $"{cant} unidades";
+        }
+
+        if (!string.IsNullOrWhiteSpace(notas)) TxtNotas.Text = notas;
+
+        ActualizarTotal();
+        Preferences.Set("web_pendiente", false);
     }
 
     private void OnModalidadCambiada(object? sender, EventArgs e)
