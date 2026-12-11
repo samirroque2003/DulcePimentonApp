@@ -6,65 +6,206 @@
              BackgroundColor="{StaticResource CremaArtesanal}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="18" Spacing="14">
+        <VerticalStackLayout Padding="20,18,20,30"
+                             Spacing="20">
 
-            <Image Source="logo_dulce_pimenton.png"
-                   HeightRequest="110"
-                   Aspect="AspectFit"
-                   HorizontalOptions="Center" />
+            <VerticalStackLayout Spacing="8"
+                                 HorizontalOptions="Center">
 
-            <Image Source="etiqueta_dulce_pimenton.jpg"
-                   HeightRequest="170"
-                   Aspect="AspectFit" />
+                <Image Source="logo_dulce_pimenton.png"
+                       HeightRequest="112"
+                       WidthRequest="180"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="UN SABOR HECHO CON CARIÑO"
+                       FontFamily="NunitoBold"
+                       FontSize="10"
+                       CharacterSpacing="2"
+                       TextColor="{StaticResource VerdeHoja}"
+                       HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
 
             <Border BackgroundColor="{StaticResource Blanco}"
-                    Stroke="{StaticResource MarronCalido}"
+                    Stroke="{StaticResource BordeSuave}"
                     StrokeThickness="1"
-                    StrokeShape="RoundRectangle 14"
-                    Padding="16">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="Dulce Pimentón (DP-001)"
-                           FontSize="22"
-                           FontAttributes="Bold"
-                           TextColor="{StaticResource MarronCalido}" />
+                    StrokeShape="RoundRectangle 20"
+                    Padding="8">
 
-                    <Label Text="«La mermelada que engaña pero endulza tu corazón»"
-                           FontSize="14"
-                           FontAttributes="Italic"
-                           TextColor="{StaticResource VerdeHoja}" />
+                <Image Source="etiqueta_dulce_pimenton.jpg"
+                       HeightRequest="230"
+                       Aspect="AspectFit"/>
+            </Border>
 
-                    <Label Text="L 30.00"
-                           FontSize="20"
-                           FontAttributes="Bold"
-                           TextColor="{StaticResource RojoPimenton}" />
+            <VerticalStackLayout Spacing="5">
 
-                    <Label Text="Envase doble división con mermelada artesanal de pimentón rojo, queso crema y 1 paquete individual sellado de galleta salada."
-                           FontSize="14"
-                           TextColor="{StaticResource MarronCalido}" />
+                <Label Text="Nuestro producto"
+                       FontFamily="NunitoBold"
+                       FontSize="12"
+                       CharacterSpacing="1.5"
+                       TextColor="{StaticResource VerdeHoja}"
+                       HorizontalTextAlignment="Center"/>
 
-                    <Label Text="Ingredientes: Pimentón rojo fresco, azúcar, vinagre blanco, agua purificada y chile en hojuelas. Sin conservantes artificiales."
-                           FontSize="13"
-                           TextColor="#6E4C3B" />
+                <Label Text="Dulce Pimentón"
+                       FontFamily="PlayfairBold"
+                       FontSize="30"
+                       TextColor="{StaticResource MarronCalido}"
+                       HorizontalTextAlignment="Center"/>
 
-                    <Label Text="Conservación y alérgenos: Refrigerar a 4 °C (vida útil 15 días). Contiene lácteos y trigo."
-                           FontSize="13"
-                           FontAttributes="Bold"
-                           TextColor="{StaticResource VerdeHoja}" />
+                <Label Text="La mermelada que engaña pero endulza tu corazón"
+                       FontFamily="Playfair"
+                       FontSize="15"
+                       FontAttributes="Italic"
+                       TextColor="{StaticResource VerdeHoja}"
+                       HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+
+            <Border BackgroundColor="{StaticResource Blanco}"
+                    Stroke="{StaticResource BordeSuave}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 22"
+                    Padding="20">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="8">
+
+                        <VerticalStackLayout Grid.Column="0"
+                                             Spacing="3"
+                                             VerticalOptions="Center">
+
+                            <Label Text="Dulce Pimentón"
+                                   FontFamily="PlayfairBold"
+                                   FontSize="21"
+                                   TextColor="{StaticResource MarronCalido}"/>
+
+                            <Label Text="Código DP-001"
+                                   FontFamily="Nunito"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextoSuave}"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="0"
+                                             VerticalOptions="Center"
+                                             HorizontalOptions="End">
+
+                            <Label Text="PRECIO"
+                                   FontFamily="NunitoBold"
+                                   FontSize="10"
+                                   CharacterSpacing="1"
+                                   TextColor="{StaticResource TextoSuave}"
+                                   HorizontalTextAlignment="End"/>
+
+                            <Label Text="L 30.00"
+                                   FontFamily="PlayfairBold"
+                                   FontSize="22"
+                                   TextColor="{StaticResource RojoPimenton}"
+                                   HorizontalTextAlignment="End"/>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <BoxView HeightRequest="1"
+                             Color="{StaticResource BordeSuave}"/>
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label Text="Una combinación especial"
+                               FontFamily="NunitoBold"
+                               FontSize="14"
+                               TextColor="{StaticResource MarronCalido}"/>
+
+                        <Label Text="Disfruta de nuestra mermelada artesanal de pimentón rojo, acompañada de queso crema y un paquete individual de galletas saladas."
+                               FontFamily="Nunito"
+                               FontSize="14"
+                               LineHeight="1.3"
+                               TextColor="{StaticResource TextoSuave}"/>
+                    </VerticalStackLayout>
+
+                    <Border BackgroundColor="{StaticResource CremaArtesanal}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="13">
+
+                        <VerticalStackLayout Spacing="5">
+
+                            <Label Text="¿QUÉ INCLUYE?"
+                                   FontFamily="NunitoBold"
+                                   FontSize="11"
+                                   CharacterSpacing="1"
+                                   TextColor="{StaticResource VerdeHoja}"/>
+
+                            <Label Text="• Mermelada artesanal de pimentón rojo&#10;• Queso crema&#10;• 1 paquete individual de galletas saladas"
+                                   FontFamily="Nunito"
+                                   FontSize="13"
+                                   LineHeight="1.3"
+                                   TextColor="{StaticResource MarronCalido}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label Text="Ingredientes"
+                               FontFamily="NunitoBold"
+                               FontSize="14"
+                               TextColor="{StaticResource MarronCalido}"/>
+
+                        <Label Text="Pimentón rojo fresco, azúcar, vinagre blanco, agua purificada y chile en hojuelas. Sin conservantes artificiales."
+                               FontFamily="Nunito"
+                               FontSize="13"
+                               LineHeight="1.3"
+                               TextColor="{StaticResource TextoSuave}"/>
+                    </VerticalStackLayout>
+
+
+                    <Border BackgroundColor="#F0F3E9"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="13">
+
+                        <VerticalStackLayout Spacing="5">
+
+                            <Label Text="Conservación y alérgenos"
+                                   FontFamily="NunitoBold"
+                                   FontSize="13"
+                                   TextColor="{StaticResource VerdeHoja}"/>
+
+                            <Label Text="Mantener refrigerado a 4 °C. Vida útil de 15 días. Contiene lácteos y trigo."
+                                   FontFamily="Nunito"
+                                   FontSize="13"
+                                   LineHeight="1.3"
+                                   TextColor="{StaticResource MarronCalido}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
                 </VerticalStackLayout>
             </Border>
 
-            <Button Text="Hacer pedido ahora"
-                    BackgroundColor="{StaticResource RojoPimenton}"
-                    TextColor="{StaticResource Blanco}"
-                    FontAttributes="Bold"
-                    CornerRadius="10"
-                    HeightRequest="48"
-                    Clicked="OnIrAPedidoClicked" />
+            <Label Text="Un pequeño gusto para disfrutar y compartir."
+                   FontFamily="Playfair"
+                   FontSize="15"
+                   FontAttributes="Italic"
+                   TextColor="{StaticResource VerdeHoja}"
+                   HorizontalTextAlignment="Center"/>
 
-            <Button Text="Visitar página oficial del producto"
-                    BackgroundColor="{StaticResource VerdeHoja}"
-                    TextColor="{StaticResource Blanco}"
-                    Clicked="OnPaginaOficialClicked" />
+            <VerticalStackLayout Spacing="11">
+
+                <Button Text="¡Quiero encargarlo!"
+                        FontFamily="NunitoBold"
+                        FontSize="16"
+                        BackgroundColor="{StaticResource RojoPimenton}"
+                        TextColor="{StaticResource Blanco}"
+                        CornerRadius="16"
+                        HeightRequest="56"
+                        Clicked="OnIrAPedidoClicked"/>
+
+                <Button Text="Visitar página oficial del producto"
+                        Style="{StaticResource BotonSecundario}"
+                        HeightRequest="52"
+                        Clicked="OnPaginaOficialClicked"/>
+
+            </VerticalStackLayout>
 
         </VerticalStackLayout>
     </ScrollView>

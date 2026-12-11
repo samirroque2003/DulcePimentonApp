@@ -2,124 +2,391 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="DulcePimentonApp.Views.PedidoPage"
-             Title="Encargar Pedido"
+             Title="Encargar pedido"
              BackgroundColor="{StaticResource CremaArtesanal}">
 
+
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="12">
+        <VerticalStackLayout Padding="20,18,20,30"
+                             Spacing="19">
 
-            <Image Source="logo_dulce_pimenton.png"
-                   HeightRequest="85"
-                   Aspect="AspectFit" />
+            <VerticalStackLayout Spacing="6"
+                                 HorizontalOptions="Center">
 
-            <Label Text="Encarga tu Dulce Pimentón"
-                   FontSize="20"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center"
-                   TextColor="{StaticResource MarronCalido}" />
+                <Image Source="logo_dulce_pimenton.png"
+                       HeightRequest="105"
+                       WidthRequest="170"
+                       Aspect="AspectFit"/>
 
-            <Entry x:Name="TxtNombre"
-                   Placeholder="Tu nombre completo"
-                   BackgroundColor="{StaticResource Blanco}"
-                   TextColor="{StaticResource MarronCalido}" />
+                <Label Text="TU MOMENTO DULCE COMIENZA AQUÍ"
+                       FontFamily="NunitoBold"
+                       FontSize="10"
+                       CharacterSpacing="1.5"
+                       TextColor="{StaticResource VerdeHoja}"
+                       HorizontalTextAlignment="Center"/>
 
-            <Entry x:Name="TxtTelefono"
-                   Placeholder="Tu WhatsApp / Teléfono (8 dígitos)"
-                   Keyboard="Telephone"
-                   MaxLength="8"
-                   BackgroundColor="{StaticResource Blanco}"
-                   TextColor="{StaticResource MarronCalido}" />
+                <Label Text="Haz tu pedido"
+                       Style="{StaticResource TituloPrincipal}"
+                       FontSize="29"/>
 
-            <Label Text="¿Cómo quieres recibir tu encargo?"
-                   FontSize="14"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource MarronCalido}" />
-
-            <Picker x:Name="PickerEntrega"
-                    BackgroundColor="{StaticResource Blanco}"
-                    TextColor="{StaticResource MarronCalido}"
-                    SelectedIndexChanged="OnModalidadCambiada">
-                <Picker.ItemsSource>
-                    <x:Array Type="{x:Type x:String}">
-                        <x:String>Retiro en stand (Feria UTH Juticalpa)</x:String>
-                        <x:String>Envío a domicilio (Juticalpa)</x:String>
-                        <x:String>Envío a domicilio (San Francisco de la Paz)</x:String>
-                    </x:Array>
-                </Picker.ItemsSource>
-            </Picker>
-
-            <VerticalStackLayout x:Name="PanelDireccion" IsVisible="False" Spacing="6">
-                <Entry x:Name="TxtDireccion"
-                       Placeholder="Barrio, colonia o punto de referencia"
-                       BackgroundColor="{StaticResource Blanco}"
-                       TextColor="{StaticResource MarronCalido}" />
+                <Label Text="Completa los siguientes datos para realizar tu encargo."
+                       FontFamily="Nunito"
+                       FontSize="13"
+                       TextColor="{StaticResource TextoSuave}"
+                       HorizontalTextAlignment="Center"/>
             </VerticalStackLayout>
 
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                <VerticalStackLayout Grid.Column="0" Spacing="4">
-                    <Label Text="Fecha deseada"
-                           FontSize="13"
-                           TextColor="{StaticResource MarronCalido}" />
-                    <DatePicker x:Name="PickerFecha"
-                                BackgroundColor="{StaticResource Blanco}"
-                                TextColor="{StaticResource MarronCalido}" />
+            <Border BackgroundColor="{StaticResource Blanco}"
+                    Stroke="{StaticResource BordeSuave}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="17">
+
+                <VerticalStackLayout Spacing="13">
+
+                    <VerticalStackLayout Spacing="3">
+
+                        <Label Text="01  ·  Tus datos"
+                               FontFamily="PlayfairBold"
+                               FontSize="20"
+                               TextColor="{StaticResource MarronCalido}"/>
+
+                        <Label Text="Cuéntanos quién realizará el pedido."
+                               FontFamily="Nunito"
+                               FontSize="12"
+                               TextColor="{StaticResource TextoSuave}"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label Text="Nombre completo"
+                               FontFamily="NunitoBold"
+                               FontSize="13"
+                               TextColor="{StaticResource MarronCalido}"/>
+
+                        <Border BackgroundColor="{StaticResource CremaArtesanal}"
+                                Stroke="{StaticResource BordeSuave}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="10,0">
+
+                            <Entry x:Name="TxtNombre"
+                                   Placeholder="Escribe tu nombre"
+                                   BackgroundColor="Transparent"
+                                   TextColor="{StaticResource MarronCalido}"
+                                   PlaceholderColor="{StaticResource Gray400}"
+                                   FontFamily="Nunito"
+                                   FontSize="14"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label Text="WhatsApp / Teléfono"
+                               FontFamily="NunitoBold"
+                               FontSize="13"
+                               TextColor="{StaticResource MarronCalido}"/>
+
+                        <Border BackgroundColor="{StaticResource CremaArtesanal}"
+                                Stroke="{StaticResource BordeSuave}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="10,0">
+
+                            <Entry x:Name="TxtTelefono"
+                                   Placeholder="Tu número de 8 dígitos"
+                                   Keyboard="Telephone"
+                                   MaxLength="8"
+                                   BackgroundColor="Transparent"
+                                   TextColor="{StaticResource MarronCalido}"
+                                   PlaceholderColor="{StaticResource Gray400}"
+                                   FontFamily="Nunito"
+                                   FontSize="14"/>
+                        </Border>
+                    </VerticalStackLayout>
+
                 </VerticalStackLayout>
+            </Border>
 
-                <VerticalStackLayout Grid.Column="1" Spacing="4">
-                    <Label Text="Horario"
-                           FontSize="13"
-                           TextColor="{StaticResource MarronCalido}" />
-                    <Picker x:Name="PickerHorario"
-                            BackgroundColor="{StaticResource Blanco}"
-                            TextColor="{StaticResource MarronCalido}">
-                        <Picker.ItemsSource>
-                            <x:Array Type="{x:Type x:String}">
-                                <x:String>Mañana (8am - 12pm)</x:String>
-                                <x:String>Tarde (1pm - 5pm)</x:String>
-                            </x:Array>
-                        </Picker.ItemsSource>
-                    </Picker>
+            <Border BackgroundColor="{StaticResource Blanco}"
+                    Stroke="{StaticResource BordeSuave}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="17">
+
+                <VerticalStackLayout Spacing="13">
+
+                    <VerticalStackLayout Spacing="3">
+
+                        <Label Text="02  ·  Entrega"
+                               FontFamily="PlayfairBold"
+                               FontSize="20"
+                               TextColor="{StaticResource MarronCalido}"/>
+
+                        <Label Text="Selecciona cómo y cuándo deseas recibirlo."
+                               FontFamily="Nunito"
+                               FontSize="12"
+                               TextColor="{StaticResource TextoSuave}"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label Text="¿Cómo quieres recibir tu encargo?"
+                               FontFamily="NunitoBold"
+                               FontSize="13"
+                               TextColor="{StaticResource MarronCalido}"/>
+
+                        <Border BackgroundColor="{StaticResource CremaArtesanal}"
+                                Stroke="{StaticResource BordeSuave}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="9,0">
+
+                            <Picker x:Name="PickerEntrega"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{StaticResource MarronCalido}"
+                                    FontFamily="Nunito"
+                                    FontSize="13"
+                                    SelectedIndexChanged="OnModalidadCambiada">
+
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>Retiro en stand (Feria UTH Juticalpa)</x:String>
+                                        <x:String>Envío a domicilio (Juticalpa)</x:String>
+                                        <x:String>Envío a domicilio (San Francisco de la Paz)</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+
+                            </Picker>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout x:Name="PanelDireccion"
+                                         IsVisible="False"
+                                         Spacing="5">
+
+                        <Label Text="Dirección de entrega"
+                               FontFamily="NunitoBold"
+                               FontSize="13"
+                               TextColor="{StaticResource MarronCalido}"/>
+
+                        <Border BackgroundColor="{StaticResource CremaArtesanal}"
+                                Stroke="{StaticResource BordeSuave}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="10,0">
+
+                            <Entry x:Name="TxtDireccion"
+                                   Placeholder="Barrio, colonia o punto de referencia"
+                                   BackgroundColor="Transparent"
+                                   TextColor="{StaticResource MarronCalido}"
+                                   PlaceholderColor="{StaticResource Gray400}"
+                                   FontFamily="Nunito"
+                                   FontSize="13"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="10">
+
+                        <VerticalStackLayout Grid.Column="0"
+                                             Spacing="5">
+
+                            <Label Text="Fecha deseada"
+                                   FontFamily="NunitoBold"
+                                   FontSize="13"
+                                   TextColor="{StaticResource MarronCalido}"/>
+
+                            <Border BackgroundColor="{StaticResource CremaArtesanal}"
+                                    Stroke="{StaticResource BordeSuave}"
+                                    StrokeShape="RoundRectangle 12"
+                                    Padding="7,0">
+
+                                <DatePicker x:Name="PickerFecha"
+                                            BackgroundColor="Transparent"
+                                            TextColor="{StaticResource MarronCalido}"
+                                            FontFamily="Nunito"
+                                            FontSize="12"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="5">
+
+                            <Label Text="Horario"
+                                   FontFamily="NunitoBold"
+                                   FontSize="13"
+                                   TextColor="{StaticResource MarronCalido}"/>
+
+                            <Border BackgroundColor="{StaticResource CremaArtesanal}"
+                                    Stroke="{StaticResource BordeSuave}"
+                                    StrokeShape="RoundRectangle 12"
+                                    Padding="7,0">
+
+                                <Picker x:Name="PickerHorario"
+                                        BackgroundColor="Transparent"
+                                        TextColor="{StaticResource MarronCalido}"
+                                        FontFamily="Nunito"
+                                        FontSize="12">
+
+                                    <Picker.ItemsSource>
+                                        <x:Array Type="{x:Type x:String}">
+                                            <x:String>Mañana (8am - 12pm)</x:String>
+                                            <x:String>Tarde (1pm - 5pm)</x:String>
+                                        </x:Array>
+                                    </Picker.ItemsSource>
+
+                                </Picker>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
                 </VerticalStackLayout>
-            </Grid>
+            </Border>
 
-            <HorizontalStackLayout Spacing="16" VerticalOptions="Center">
-                <Label Text="Cantidad:"
-                       FontSize="16"
-                       VerticalOptions="Center"
-                       TextColor="{StaticResource MarronCalido}" />
-                <Stepper x:Name="StepperCantidad"
-                         Minimum="1"
-                         Maximum="20"
-                         Increment="1"
-                         Value="1"
-                         ValueChanged="OnCantidadCambiada" />
-                <Label x:Name="LblCantidad"
-                       Text="1 unidad"
-                       FontSize="16"
-                       FontAttributes="Bold"
-                       VerticalOptions="Center"
-                       TextColor="{StaticResource RojoPimenton}" />
-            </HorizontalStackLayout>
+            <Border BackgroundColor="{StaticResource Blanco}"
+                    Stroke="{StaticResource BordeSuave}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="17">
 
-            <Editor x:Name="TxtNotas"
-                    Placeholder="Notas opcionales (ej. para regalo, sin chile extra...)"
-                    HeightRequest="68"
-                    BackgroundColor="{StaticResource Blanco}"
-                    TextColor="{StaticResource MarronCalido}" />
+                <VerticalStackLayout Spacing="14">
 
-            <Label x:Name="LblTotal"
-                   Text="Productos: L 30.00 + envío: L 0.00 = L 30.00"
-                   FontSize="18"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource VerdeHoja}" />
+                    <VerticalStackLayout Spacing="3">
 
-            <Button Text="Confirmar mi encargo"
-                    BackgroundColor="{StaticResource RojoPimenton}"
-                    TextColor="{StaticResource Blanco}"
-                    FontAttributes="Bold"
-                    CornerRadius="10"
-                    HeightRequest="48"
-                    Clicked="OnConfirmarPedidoClicked" />
+                        <Label Text="03  ·  Tu encargo"
+                               FontFamily="PlayfairBold"
+                               FontSize="20"
+                               TextColor="{StaticResource MarronCalido}"/>
+
+                        <Label Text="Personaliza los detalles de tu compra."
+                               FontFamily="Nunito"
+                               FontSize="12"
+                               TextColor="{StaticResource TextoSuave}"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label Text="Cantidad de unidades"
+                               FontFamily="NunitoBold"
+                               FontSize="13"
+                               TextColor="{StaticResource MarronCalido}"/>
+
+                        <Border BackgroundColor="{StaticResource CremaArtesanal}"
+                                Stroke="{StaticResource BordeSuave}"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="10">
+
+                            <HorizontalStackLayout Spacing="12"
+                                                   VerticalOptions="Center"
+                                                   HorizontalOptions="Center">
+
+                                <Label Text="Unidades"
+                                       FontFamily="Nunito"
+                                       FontSize="14"
+                                       TextColor="{StaticResource MarronCalido}"
+                                       VerticalOptions="Center"/>
+
+
+
+                                <Stepper x:Name="StepperCantidad"
+                                         Minimum="1"
+                                         Maximum="20"
+                                         Increment="1"
+                                         ValueChanged="OnCantidadCambiada"
+                                         BackgroundColor="Transparent"
+                                         HorizontalOptions="Center"
+                                         WidthRequest="160"/>
+
+
+
+                                <Label x:Name="LblCantidad"
+                                       Text="1 unidad"
+                                       FontFamily="NunitoBold"
+                                       FontSize="14"
+                                       TextColor="{StaticResource RojoPimenton}"
+                                       VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label Text="¿Alguna indicación especial?"
+                               FontFamily="NunitoBold"
+                               FontSize="13"
+                               TextColor="{StaticResource MarronCalido}"/>
+
+                        <Label Text="Este espacio es opcional."
+                               FontFamily="Nunito"
+                               FontSize="11"
+                               TextColor="{StaticResource TextoSuave}"/>
+
+                        <Border BackgroundColor="{StaticResource CremaArtesanal}"
+                                Stroke="{StaticResource BordeSuave}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="10">
+
+                            <Editor x:Name="TxtNotas"
+                                    Placeholder="Ej. Es para regalo, alguna indicación adicional..."
+                                    HeightRequest="85"
+                                    AutoSize="TextChanges"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{StaticResource MarronCalido}"
+                                    PlaceholderColor="{StaticResource Gray400}"
+                                    FontFamily="Nunito"
+                                    FontSize="13"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="#F0F3E9"
+                    Stroke="#D9E3CF"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="18">
+
+                <VerticalStackLayout Spacing="9">
+
+                    <Label Text="Resumen de tu pedido"
+                           FontFamily="PlayfairBold"
+                           FontSize="21"
+                           TextColor="{StaticResource VerdeHoja}"/>
+
+                    <Label Text="El importe de tu encargo se calcula según la cantidad y la modalidad de entrega."
+                           FontFamily="Nunito"
+                           FontSize="12"
+                           TextColor="{StaticResource MarronCalido}"/>
+
+                    <BoxView HeightRequest="1"
+                             Color="#D9E3CF"/>
+
+                    <Label x:Name="LblTotal"
+                           Text="Productos: L 30.00 + envío: L 0.00 = L 30.00"
+                           FontFamily="NunitoBold"
+                           FontSize="15"
+                           TextColor="{StaticResource VerdeHoja}"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="9">
+
+                <Button Text="Confirmar mi encargo"
+                        FontFamily="NunitoBold"
+                        FontSize="16"
+                        BackgroundColor="{StaticResource RojoPimenton}"
+                        TextColor="{StaticResource Blanco}"
+                        CornerRadius="16"
+                        HeightRequest="57"
+                        Clicked="OnConfirmarPedidoClicked"/>
+
+                <Label Text="¡Gracias por elegir Dulce Pimentón!"
+                       FontFamily="Playfair"
+                       FontSize="14"
+                       FontAttributes="Italic"
+                       TextColor="{StaticResource VerdeHoja}"
+                       HorizontalTextAlignment="Center"/>
+
+            </VerticalStackLayout>
 
         </VerticalStackLayout>
     </ScrollView>

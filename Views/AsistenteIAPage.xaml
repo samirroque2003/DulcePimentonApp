@@ -6,138 +6,281 @@
              BackgroundColor="{StaticResource CremaArtesanal}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="18,20" Spacing="16">
+        <VerticalStackLayout Padding="20,18,20,30"
+                             Spacing="19">
+
             <Border BackgroundColor="{StaticResource MarronCalido}"
                     StrokeThickness="0"
-                    StrokeShape="RoundRectangle 18"
-                    Padding="18">
-                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+                    StrokeShape="RoundRectangle 24"
+                    Padding="19">
+
+                <Grid ColumnDefinitions="*,Auto"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="12"
+                      RowSpacing="7">
+
                     <Label Grid.Row="0"
-                           Text="Asistente Dulce Pimentón"
-                           FontSize="22"
-                           FontAttributes="Bold"
-                           TextColor="{StaticResource Blanco}" />
-                    <Label Grid.Row="1"
-                           Text="Tu guía para disfrutar cada bocado."
-                           FontSize="13"
+                           Text="TU AYUDANTE PERSONAL"
+                           FontFamily="NunitoBold"
+                           FontSize="10"
+                           CharacterSpacing="1.5"
                            TextColor="{StaticResource CremaArtesanal}"
-                           Opacity="0.9" />
+                           Opacity="0.85"/>
+
+                    <Label Grid.Row="1"
+                           Text="¡Hola! Soy tu asistente"
+                           FontFamily="PlayfairBold"
+                           FontSize="22"
+                           TextColor="{StaticResource Blanco}"/>
+
+                    <Label Grid.Row="2"
+                           Text="Estoy aquí para ayudarte a descubrir todo sobre Dulce Pimentón."
+                           FontFamily="Nunito"
+                           FontSize="13"
+                           LineHeight="1.3"
+                           TextColor="{StaticResource CremaArtesanal}"
+                           Opacity="0.95"/>
+
                     <Border Grid.Column="1"
-                            Grid.RowSpan="2"
+                            Grid.Row="0"
+                            Grid.RowSpan="3"
                             BackgroundColor="{StaticResource RojoPimenton}"
                             StrokeThickness="0"
-                            StrokeShape="RoundRectangle 30"
-                            HeightRequest="52"
-                            WidthRequest="52"
+                            StrokeShape="RoundRectangle 22"
+                            HeightRequest="65"
+                            WidthRequest="65"
+                            VerticalOptions="Center"
                             Padding="0">
+
                         <Label Text="✦"
-                               FontSize="28"
+                               FontSize="35"
+                               TextColor="{StaticResource Blanco}"
                                HorizontalTextAlignment="Center"
-                               VerticalTextAlignment="Center"
-                               TextColor="{StaticResource Blanco}" />
+                               VerticalTextAlignment="Center"/>
                     </Border>
+
                 </Grid>
             </Border>
 
-            <Label Text="Pregúntame por el sabor, picor, conservación, ingredientes o precio."
-                   FontSize="14"
-                   TextColor="{StaticResource MarronCalido}" />
+            <VerticalStackLayout Spacing="5">
 
-            <Label Text="Preguntas rápidas"
-                   FontAttributes="Bold"
-                   FontSize="15"
-                   TextColor="{StaticResource MarronCalido}" />
+                <Label Text="¿En qué puedo ayudarte?"
+                       FontFamily="PlayfairBold"
+                       FontSize="23"
+                       TextColor="{StaticResource MarronCalido}"/>
 
-            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
-                <HorizontalStackLayout Spacing="8">
-                    <Button Text="¿Pica?"
-                            BackgroundColor="{StaticResource VerdeHoja}"
-                            TextColor="{StaticResource Blanco}"
-                            CornerRadius="18"
-                            Padding="14,8"
-                            Clicked="OnPreguntaRapidaClicked" />
-                    <Button Text="¿Cómo se conserva?"
-                            BackgroundColor="{StaticResource VerdeHoja}"
-                            TextColor="{StaticResource Blanco}"
-                            CornerRadius="18"
-                            Padding="14,8"
-                            Clicked="OnPreguntaRapidaClicked" />
-                    <Button Text="Ingredientes"
-                            BackgroundColor="{StaticResource VerdeHoja}"
-                            TextColor="{StaticResource Blanco}"
-                            CornerRadius="18"
-                            Padding="14,8"
-                            Clicked="OnPreguntaRapidaClicked" />
-                    <Button Text="¿Cuánto cuesta?"
-                            BackgroundColor="{StaticResource VerdeHoja}"
-                            TextColor="{StaticResource Blanco}"
-                            CornerRadius="18"
-                            Padding="14,8"
-                            Clicked="OnPreguntaRapidaClicked" />
-                </HorizontalStackLayout>
-            </ScrollView>
+                <Label Text="Pregúntame sobre nuestro producto, sus ingredientes, preparación o conservación."
+                       FontFamily="Nunito"
+                       FontSize="13"
+                       LineHeight="1.3"
+                       TextColor="{StaticResource TextoSuave}"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="Preguntas frecuentes"
+                       FontFamily="NunitoBold"
+                       FontSize="14"
+                       TextColor="{StaticResource MarronCalido}"/>
+
+                <ScrollView Orientation="Horizontal"
+                            HorizontalScrollBarVisibility="Never">
+
+                    <HorizontalStackLayout Spacing="9">
+
+                        <Button Text="¿Pica?"
+                                FontFamily="NunitoBold"
+                                FontSize="13"
+                                BackgroundColor="{StaticResource VerdeHoja}"
+                                TextColor="{StaticResource Blanco}"
+                                CornerRadius="20"
+                                Padding="17,10"
+                                MinimumHeightRequest="42"
+                                Clicked="OnPreguntaRapidaClicked"/>
+
+                        <Button Text="¿Cómo se conserva?"
+                                FontFamily="NunitoBold"
+                                FontSize="13"
+                                BackgroundColor="{StaticResource VerdeHoja}"
+                                TextColor="{StaticResource Blanco}"
+                                CornerRadius="20"
+                                Padding="17,10"
+                                MinimumHeightRequest="42"
+                                Clicked="OnPreguntaRapidaClicked"/>
+
+                        <Button Text="Ingredientes"
+                                FontFamily="NunitoBold"
+                                FontSize="13"
+                                BackgroundColor="{StaticResource VerdeHoja}"
+                                TextColor="{StaticResource Blanco}"
+                                CornerRadius="20"
+                                Padding="17,10"
+                                MinimumHeightRequest="42"
+                                Clicked="OnPreguntaRapidaClicked"/>
+
+                        <Button Text="¿Cuánto cuesta?"
+                                FontFamily="NunitoBold"
+                                FontSize="13"
+                                BackgroundColor="{StaticResource VerdeHoja}"
+                                TextColor="{StaticResource Blanco}"
+                                CornerRadius="20"
+                                Padding="17,10"
+                                MinimumHeightRequest="42"
+                                Clicked="OnPreguntaRapidaClicked"/>
+
+                    </HorizontalStackLayout>
+                </ScrollView>
+            </VerticalStackLayout>
 
             <Border BackgroundColor="{StaticResource Blanco}"
-                    Stroke="{StaticResource MarronCalido}"
+                    Stroke="{StaticResource BordeSuave}"
                     StrokeThickness="1"
-                    StrokeShape="RoundRectangle 12"
-                    Padding="12,4">
+                    StrokeShape="RoundRectangle 17"
+                    Padding="13,5">
+
                 <Entry x:Name="TxtConsulta"
                        Placeholder="Escribe tu pregunta aquí..."
-                       PlaceholderColor="{StaticResource Gray500}"
+                       PlaceholderColor="{StaticResource Gray400}"
                        BackgroundColor="Transparent"
                        TextColor="{StaticResource MarronCalido}"
+                       FontFamily="Nunito"
+                       FontSize="14"
                        ReturnType="Send"
-                       Completed="OnConsultarClicked" />
+                       Completed="OnConsultarClicked"/>
             </Border>
 
-            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
-                <Button Text="Consultar"
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="10">
+
+                <Button Grid.Column="0"
+                        Text="Consultar  ✦"
+                        FontFamily="NunitoBold"
+                        FontSize="15"
                         BackgroundColor="{StaticResource RojoPimenton}"
                         TextColor="{StaticResource Blanco}"
-                        FontAttributes="Bold"
-                        Clicked="OnConsultarClicked" />
+                        CornerRadius="15"
+                        HeightRequest="53"
+                        Clicked="OnConsultarClicked"/>
+
                 <Button Grid.Column="1"
                         Text="Limpiar"
-                        BackgroundColor="Transparent"
-                        BorderColor="{StaticResource MarronCalido}"
-                        BorderWidth="1"
+                        FontFamily="NunitoBold"
+                        FontSize="13"
+                        BackgroundColor="{StaticResource CremaSuave}"
                         TextColor="{StaticResource MarronCalido}"
-                        Clicked="OnLimpiarClicked" />
+                        BorderColor="{StaticResource BordeSuave}"
+                        BorderWidth="1"
+                        CornerRadius="15"
+                        Padding="17,10"
+                        HeightRequest="53"
+                        Clicked="OnLimpiarClicked"/>
             </Grid>
 
             <Border BackgroundColor="{StaticResource Blanco}"
-                    Stroke="{StaticResource VerdeHoja}"
-                    StrokeThickness="2"
-                    StrokeShape="RoundRectangle 16"
-                    Padding="16">
-                <VerticalStackLayout Spacing="8">
-                    <HorizontalStackLayout Spacing="8">
-                        <Label Text="Respuesta del asistente"
-                               FontAttributes="Bold"
-                               FontSize="13"
-                               TextColor="{StaticResource VerdeHoja}"
-                               VerticalOptions="Center" />
-                        <ActivityIndicator x:Name="IndicadorRespuesta"
+                    Stroke="{StaticResource BordeSuave}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 22"
+                    Padding="17">
+
+                <VerticalStackLayout Spacing="13">
+
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="10">
+
+                        <Border Grid.Column="0"
+                                BackgroundColor="#F0F3E9"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                WidthRequest="39"
+                                HeightRequest="39"
+                                Padding="0">
+
+                            <Label Text="✦"
+                                   FontSize="23"
+                                   TextColor="{StaticResource VerdeHoja}"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"/>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+
+                            <Label Text="Dulce Asistente"
+                                   FontFamily="NunitoBold"
+                                   FontSize="14"
+                                   TextColor="{StaticResource MarronCalido}"/>
+
+                            <Label Text="AQUÍ ESTÁ TU RESPUESTA"
+                                   FontFamily="NunitoBold"
+                                   FontSize="9"
+                                   CharacterSpacing="1"
+                                   TextColor="{StaticResource VerdeHoja}"/>
+                        </VerticalStackLayout>
+
+                        <ActivityIndicator Grid.Column="2"
+                                           x:Name="IndicadorRespuesta"
                                            IsVisible="False"
                                            IsRunning="False"
                                            Color="{StaticResource RojoPimenton}"
-                                           HeightRequest="18"
-                                           WidthRequest="18" />
-                    </HorizontalStackLayout>
+                                           HeightRequest="23"
+                                           WidthRequest="23"
+                                           VerticalOptions="Center"/>
+                    </Grid>
+
+                    <BoxView HeightRequest="1"
+                             Color="{StaticResource BordeSuave}"/>
+
+
                     <Label x:Name="LblRespuesta"
                            Text="¡Hola! Soy tu ayudante de Dulce Pimentón. Elige una pregunta rápida o cuéntame qué quieres saber."
-                           FontSize="15"
+                           FontFamily="Nunito"
+                           FontSize="14"
+                           LineHeight="1.4"
                            LineBreakMode="WordWrap"
-                           TextColor="{StaticResource MarronCalido}" />
+                           TextColor="{StaticResource MarronCalido}"/>
+
+                    <Label Text="Estoy aquí para ayudarte."
+                           FontFamily="Playfair"
+                           FontSize="13"
+                           FontAttributes="Italic"
+                           TextColor="{StaticResource VerdeHoja}"
+                           HorizontalTextAlignment="End"/>
                 </VerticalStackLayout>
             </Border>
 
-            <Button Text="Hablar con un encargado del stand"
-                    BackgroundColor="{StaticResource MarronCalido}"
-                    TextColor="{StaticResource Blanco}"
-                    FontAttributes="Bold"
-                    Clicked="OnDerivacionHumanaClicked" />
+            <Border BackgroundColor="{StaticResource CremaSuave}"
+                    Stroke="{StaticResource BordeSuave}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="9">
+
+                    <Label Text="¿Prefieres hablar con alguien?"
+                           FontFamily="PlayfairBold"
+                           FontSize="18"
+                           TextColor="{StaticResource MarronCalido}"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="También puedes comunicarte directamente con un encargado del stand."
+                           FontFamily="Nunito"
+                           FontSize="12"
+                           TextColor="{StaticResource TextoSuave}"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Button Text="Hablar con un encargado"
+                            FontFamily="NunitoBold"
+                            FontSize="14"
+                            BackgroundColor="{StaticResource MarronCalido}"
+                            TextColor="{StaticResource Blanco}"
+                            CornerRadius="14"
+                            HeightRequest="49"
+                            Clicked="OnDerivacionHumanaClicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

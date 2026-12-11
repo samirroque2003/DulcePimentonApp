@@ -4,8 +4,14 @@
        xmlns:views="clr-namespace:DulcePimentonApp.Views"
        x:Class="DulcePimentonApp.AppShell"
        Shell.TabBarBackgroundColor="{StaticResource Blanco}"
-       Shell.TabBarTitleColor="{StaticResource RojoPimenton}"
-       Shell.TabBarUnselectedColor="{StaticResource MarronCalido}">
+       Shell.TabBarForegroundColor="{StaticResource VerdeHoja}"
+       Shell.TabBarTitleColor="{StaticResource VerdeHoja}"
+       Shell.TabBarUnselectedColor="{StaticResource MarronCalido}"
+       Shell.BackgroundColor="{StaticResource CremaArtesanal}"
+       Shell.ForegroundColor="{StaticResource MarronCalido}"
+       Shell.TitleColor="{StaticResource MarronCalido}"
+       Shell.DisabledColor="#BDB5A5"
+       Shell.UnselectedColor="{StaticResource MarronCalido}">
 
     <TabBar>
         <ShellContent Title="Catálogo"

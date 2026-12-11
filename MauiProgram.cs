@@ -11,8 +11,11 @@ namespace DulcePimentonApp
                 .UseMauiApp<App>()
                 .ConfigureFonts(fonts =>
                 {
-                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                    fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                    fonts.AddFont("PlayfairDisplay-Regular.ttf", "Playfair");
+                    fonts.AddFont("PlayfairDisplay-Bold.ttf", "PlayfairBold");
+
+                    fonts.AddFont("Nunito-Regular.ttf", "Nunito");
+                    fonts.AddFont("Nunito-Bold.ttf", "NunitoBold");
                 });
 
 #if DEBUG

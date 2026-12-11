@@ -155,12 +155,34 @@ public partial class PedidoPage : ContentPage
         };
 
         PedidoLocalService.GuardarPedido(pedido);
+        string codigoLocal = pedido.CodigoOrden;
+        var credenciales = await PedidoApiService.EnviarPedidoAsync(pedido);
+        bool sincronizado = credenciales is not null;
+        if (credenciales is not null)
+        {
+            pedido.CodigoOrden = credenciales.CodigoPedido;
+            pedido.Sincronizado = true;
+            pedido.Estado = "PENDIENTE";
+            try
+            {
+                await PedidoLocalService.GuardarTokenAccesoAsync(pedido.CodigoOrden, credenciales.TokenAcceso);
+            }
+            catch
+            {
+            }
+
+            PedidoLocalService.ActualizarPedido(pedido, codigoLocal);
+        }
+
+        string estadoApi = sincronizado
+            ? $"Pedido enviado al panel administrador. Guarda el token para consultarlo desde otros dispositivos.\n\nCódigo de pedido: {pedido.CodigoOrden}\nToken privado: {credenciales!.TokenAcceso}"
+            : "No se pudo enviar al panel administrador; quedó guardado solo en este dispositivo. Para consultarlo desde otros dispositivos, necesitará conexión y sincronización.";
 
         bool enviarWhatsApp = await DisplayAlert(
             "¡Encargo confirmado!",
-            $"Código: {pedido.CodigoOrden}\nEntrega: {pedido.FechaEntrega:dd/MM/yyyy} ({pedido.HorarioEntrega})\nProductos: L {pedido.Cantidad * pedido.PrecioUnitario:F2}\nEnvío: L {pedido.CostoEnvio:F2}\nTotal: L {pedido.Total:F2}\n\nTu encargo ya quedó guardado en 'Mis Pedidos'. ¿Deseas enviarlo también por WhatsApp?",
+            $"Código: {pedido.CodigoOrden}\nEntrega: {pedido.FechaEntrega:dd/MM/yyyy} ({pedido.HorarioEntrega})\nProductos: L {pedido.Cantidad * pedido.PrecioUnitario:F2}\nEnvío: L {pedido.CostoEnvio:F2}\nTotal: L {pedido.Total:F2}\n\nTu encargo ya quedó guardado en 'Mis Pedidos'. {estadoApi}\n\n¿Deseas enviarlo también por WhatsApp?",
             "Enviar por WhatsApp",
-            "Solo guardar");
+            "No enviar WhatsApp");
 
         if (enviarWhatsApp)
         {

@@ -3,6 +3,8 @@
 public class Pedido
 {
     public string CodigoOrden { get; set; } = string.Empty;
+    public string Estado { get; set; } = "PENDIENTE";
+    public bool Sincronizado { get; set; }
     public string NombreCliente { get; set; } = string.Empty;
     public string Telefono { get; set; } = string.Empty;
     public string ModalidadEntrega { get; set; } = "Retiro en stand (Feria UTH Juticalpa)";
@@ -15,8 +17,15 @@ public class Pedido
     public decimal CostoEnvio { get; set; }
     public bool Cancelado { get; set; }
     public decimal Total => Cantidad * PrecioUnitario + CostoEnvio;
-    public bool PuedeCancelarse => !Cancelado;
-    public string EstadoResumen => Cancelado ? "Estado: Cancelado" : "Estado: Pendiente";
+    public bool PuedeCancelarse => !Cancelado && Estado is not "CANCELADO" and not "RECIBIDO";
+    public string EstadoResumen => Cancelado || Estado == "CANCELADO"
+        ? "Estado: Cancelado"
+        : Estado switch
+        {
+            "PREPARANDO" => "Estado: En preparación",
+            "RECIBIDO" => "Estado: Entregado",
+            _ => Sincronizado ? "Estado: Pendiente" : "Estado: Pendiente de sincronización"
+        };
     public DateTime Fecha { get; set; } = DateTime.Now;
 
     public string ResumenTotal => CostoEnvio > 0

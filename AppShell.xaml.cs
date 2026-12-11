@@ -10,7 +10,6 @@ namespace DulcePimentonApp
             Routing.RegisterRoute(nameof(PedidoPage), typeof(PedidoPage));
         }
 
-        // Si la app se abrio desde la pagina web, manda directo a la pestana de Pedir
         protected override async void OnAppearing()
         {
             base.OnAppearing();
